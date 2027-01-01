@@ -1,6 +1,7 @@
 # Kiln OS on the Flashforge Adventurer 5M (experimental)
 
-Device id `ad5m`, status **experimental**, no install files published. Kiln
+Device id `ad5m`, status **experimental**, install files in
+releases whose notes say so (from v1.3.1). Kiln
 OS is installed on the data partition, beside Flashforge's system, and runs
 on the printer's own 5.4 kernel. The boot loader and Flashforge's kernel file
 are never written, and its root partition gets one empty file at most
