@@ -217,6 +217,12 @@ package = "tar"
 
 [release]
 asset_prefix = "flashforge-ad5m"
+# The USB stick files (tools/make_ad5m_install.sh; release.sh --printer)
+# and their page
+first_install = "docs/ad5m/README.md"
+install = "zip"
+vendor_files = "no Flashforge files in the downloads. Kiln OS starts on Flashforge's kernel, which stays on the printer."
+notes = "The Adventurer 5M Pro installs it too, but nobody has tried it on a Pro yet."
 
 [kiln]
 helixscreen = true

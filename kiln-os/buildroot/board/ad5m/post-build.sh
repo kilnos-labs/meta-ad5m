@@ -51,8 +51,16 @@ echo "$FW" > "$TARGET/usr/share/kiln/mcu/VERSION"
 install -m 0644 "$BOARD"/installer/screens/boards*.raw.gz \
 	"$TARGET/usr/share/kiln/mcu/"
 install -D -m 0755 "$BOARD/S99kiln-boot" "$TARGET/etc/init.d/S99kiln-boot"
-"$HOST_DIR/bin/arm-linux-gcc" -std=gnu11 -Os -Wall -Wextra -Werror -static -s \
-	-o "$TARGET/usr/lib/kiln/device/kiln-start" "$BOARD/kiln-start.c"
+# KILN_START: the program built elsewhere (kiln-yocto's kiln-start recipe),
+# or its own place in $TARGET when it is there already
+START=$TARGET/usr/lib/kiln/device/kiln-start
+if [ -z "${KILN_START:-}" ]; then
+	"$HOST_DIR/bin/arm-linux-gcc" -std=gnu11 -Os -Wall -Wextra -Werror -static -s \
+		-o "$START" "$BOARD/kiln-start.c"
+elif [ ! "$KILN_START" -ef "$START" ]; then
+	install -D -m 0755 "$KILN_START" "$START"
+fi
+[ -x "$START" ] || { echo "post-build: no kiln-start" >&2; exit 1; }
 install -D -m 0755 "$BOARD/probe-features/probe-features" \
 	"$TARGET/usr/lib/kiln/device/probe-features"
 install -D -m 0755 "$BOARD/probe-features/S60ad5m-features" \

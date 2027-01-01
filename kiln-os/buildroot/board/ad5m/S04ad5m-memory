@@ -36,7 +36,7 @@ zram_swap() {
 # again: it gets its name only once it is complete and on disk
 file_swap() {
 	grep -q ' /data ext4 ' /proc/mounts || return 1
-	if [ "$(stat -c %s $SWAPFILE 2>/dev/null)" != $((SWAP_MIB * 1048576)) ]; then
+	if [ "$(ls -ln $SWAPFILE 2>/dev/null | awk '{ print $5 }')" != $((SWAP_MIB * 1048576)) ]; then
 		[ "$(df -Pm /data | awk 'NR == 2 { print $4 }')" -ge 512 ] 2>/dev/null || return 1
 		mkdir -p ${SWAPFILE%/*}
 		rm -f $SWAPFILE $SWAPFILE.new
