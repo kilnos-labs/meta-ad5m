@@ -9,12 +9,13 @@
 - `meta-ad5m/`: the printer's Yocto layer: machine and image.
 - `meta-kiln-r528/`: its processor, the Allwinner R528.
 - `kiln-os/`: the printer's own Kiln OS files (Klipper settings, board files, patches), at the paths they have in kiln-os: `kiln-os/klipper/ad5m/` is `klipper/ad5m/` there. For example `kiln-os/buildroot/board/ad5m/`, `kiln-os/buildroot/patches/ad5m/`, `kiln-os/buildroot/platform/r528/`, `kiln-os/klipper/mcu-patches/ad5m/`.
+- `docs/ad5m/`: the printer's pages for users and developers. Release pages and install kits link to them here. kiln-os keeps a short page with a link at each old place.
+- `CHANGELOG.md`: what people using the printer will notice. Its new lines go into the release notes.
 - `kas/`: the kas file from the time the layer was a folder of kiln-yocto. The one a build uses is `kas/ad5m.yml` in [kiln-yocto](https://github.com/kilnos-labs/kiln-yocto).
 
 Not here:
 
 - Kiln OS itself (Klipper and Moonraker parts, the screen, plugins, tools every printer uses): [kiln-os](https://github.com/kilnos-labs/kiln-os).
-- The printer's pages for users: `docs/ad5m/` in kiln-os. Release pages and install kits link to them there.
 - The build's shared part (`meta-kiln`, the kas files, the release tools): [kiln-yocto](https://github.com/kilnos-labs/kiln-yocto).
 
 ## Changing something

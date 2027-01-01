@@ -33,6 +33,9 @@ mkdir "$W/$NAME"
 "$REPO/buildroot/board/ad5m/installer/make_package.py" "$IMG" "$W/$NAME" > /dev/null
 rm -f "$W/$NAME"/kiln-os-*	# the update file: the same bytes as the .tgz
 [ -f "$W/$NAME/Adventurer5M-kiln-$VERSION.tgz" ] || die "$IMG is not $VERSION"
+# The guide's address: this repository at the release's commit
+GUIDE=$(python3 "$REPO/tools/printer_repos.py" page docs/ad5m/README.md 2> /dev/null) ||
+	GUIDE=https://github.com/kilnos-labs/meta-ad5m/blob/main/docs/ad5m/README.md
 cat > "$W/$NAME/README.txt" <<TXT
 Kiln OS $VERSION for the Flashforge Adventurer 5M (EXPERIMENTAL)
 
@@ -40,7 +43,7 @@ ONLY for the Adventurer 5M and 5M Pro. Nobody has tested the 5M Pro yet. Not
 for a printer you rely on.
 
 Read the guide first:
-  https://github.com/kilnos-labs/kiln-os/blob/$VERSION/docs/ad5m/README.md
+  $GUIDE
 
   Adventurer5M-kiln-$VERSION.tgz    installs Kiln OS, or updates it
   Adventurer5M-kiln-remove.tgz      takes it away
